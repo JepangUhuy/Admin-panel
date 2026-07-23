@@ -7,11 +7,7 @@ const router = useRouter()
 const selectedMenu = ref(null)
 const showModal = ref(false)
 
-const menuItems = [
-  { id: 'produk', label: 'Produk', icon: '📦' },
-  { id: 'customer', label: 'Customer', icon: '👥' },
-  { id: 'transaksi', label: 'Transaksi', icon: '💳' },
-]
+const menuItems = [{ id: 'produk', label: 'Produk', icon: '📦' }]
 
 function handleMenuClick(menuId) {
   if (menuId === 'produk') {
@@ -42,10 +38,10 @@ function logout() {
       <div class="sidebar-header">
         <h2>Menu</h2>
       </div>
-      
+
       <nav class="sidebar-menu">
-        <button 
-          v-for="item in menuItems" 
+        <button
+          v-for="item in menuItems"
           :key="item.id"
           class="menu-item"
           :class="{ active: selectedMenu === item.id }"
@@ -72,7 +68,9 @@ function logout() {
     <main class="main-content">
       <div class="welcome-section">
         <h1>Dashboard</h1>
-        <p class="welcome-text">Selamat Datang, <strong>{{ username }}</strong></p>
+        <p class="welcome-text">
+          Selamat Datang, <strong>{{ username }}</strong>
+        </p>
         <p class="welcome-subtitle">Pilih menu di sebelah kiri untuk memulai</p>
       </div>
     </main>
@@ -82,22 +80,6 @@ function logout() {
       <div v-if="showModal" class="modal-overlay" @click="closeModal">
         <div class="modal-content" @click.stop>
           <button class="modal-close" @click="closeModal">✕</button>
-          
-          <div v-if="selectedMenu === 'customer'" class="modal-body">
-            <h2>👥 Manajemen Customer</h2>
-            <p>Kelola data customer Anda di sini</p>
-            <div class="coming-soon">
-              <span>🚀 Fitur Segera Hadir</span>
-            </div>
-          </div>
-
-          <div v-if="selectedMenu === 'transaksi'" class="modal-body">
-            <h2>💳 Manajemen Transaksi</h2>
-            <p>Kelola transaksi dan pembayaran Anda di sini</p>
-            <div class="coming-soon">
-              <span>🚀 Fitur Segera Hadir</span>
-            </div>
-          </div>
         </div>
       </div>
     </transition>

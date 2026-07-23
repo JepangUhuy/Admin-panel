@@ -186,7 +186,7 @@ app.delete("/product/:id", async (req, res) => {
       return res.status(404).json({ message: "Produk tidak ditemukan" });
     }
     await pool.query("DELETE FROM product WHERE id = $1", [id]);
-    res.json({ message: "Produk berhasil dihapus" });
+    res.status(200).json({ message: "Produk berhasil dihapus" });
   } catch (error) {
     console.log(error);
 
